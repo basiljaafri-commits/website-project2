@@ -1,0 +1,262 @@
+
+Action: file_editor create /app/smart-notes/index.html --file-text "<!DOCTYPE html>
+<!-- ============================================================ -->
+<!--   ملف index.html - الهيكل الرئيسي لتطبيق \"الملاحظات الذكية\"   -->
+<!--   يحتوي على البنية الأساسية للصفحة، والنوافذ المنبثقة         -->
+<!-- ============================================================ -->
+<html lang=\"ar\" dir=\"rtl\">
+<head>
+  <meta charset=\"UTF-8\" />
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />
+  <title>الملاحظات الذكية</title>
+  <!-- ربط ملف الأنماط الخارجي -->
+  <link rel=\"stylesheet\" href=\"styles.css\" />
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!--   الحاوية الرئيسية للتطبيق                                    -->
+  <!-- ============================================================ -->
+  <div id=\"app\" class=\"app-container\">
+
+    <!-- ===== شريط الترويسة العلوي (HEADER) ===== -->
+    <header class=\"header\">
+      <div class=\"container header-inner\">
+
+        <!-- الشعار واسم التطبيق -->
+        <div class=\"logo-wrap\">
+          <div class=\"logo-icon\">
+            <!-- أيقونة قلم -->
+            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">
+              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z\"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class=\"app-title\" data-i18n=\"appTitle\">الملاحظات الذكية</h1>
+            <p class=\"app-subtitle\" data-i18n=\"appSubtitle\">منظّم أفكارك وأعمالك</p>
+          </div>
+        </div>
+
+        <!-- أدوات التحكم -->
+        <div class=\"header-controls\">
+
+          <!-- حقل البحث -->
+          <div class=\"search-wrap\">
+            <input id=\"searchInput\" type=\"text\" class=\"search-input\" data-i18n-placeholder=\"search\" placeholder=\"بحث...\" />
+            <svg class=\"search-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">
+              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"/>
+            </svg>
+          </div>
+
+          <!-- مفتاح تبديل نمط العرض (شبكة/قائمة) -->
+          <div class=\"view-toggle\">
+            <button id=\"gridViewBtn\" class=\"view-btn active\" title=\"عرض شبكي\">
+              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">
+                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z\"/>
+              </svg>
+            </button>
+            <button id=\"listViewBtn\" class=\"view-btn\" title=\"عرض قائمة\">
+              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">
+                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 6h16M4 12h16M4 18h16\"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- زر الإعدادات -->
+          <div class=\"settings-wrap\">
+            <button id=\"settingsBtn\" class=\"icon-btn\" title=\"الإعدادات\">
+              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">
+                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z\"/>
+                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 12a3 3 0 11-6 0 3 3 0 016 0z\"/>
+              </svg>
+            </button>
+
+            <!-- لوحة الإعدادات المنبثقة -->
+            <div id=\"settingsPanel\" class=\"settings-panel hidden\">
+              <!-- اختيار اللغة -->
+              <div class=\"setting-group\">
+                <label data-i18n=\"language\">اللغة</label>
+                <div class=\"lang-buttons\">
+                  <button data-lang=\"ar\" class=\"lang-btn active\">العربية</button>
+                  <button data-lang=\"en\" class=\"lang-btn\">English</button>
+                  <button data-lang=\"fr\" class=\"lang-btn\">Français</button>
+                </div>
+              </div>
+              <!-- تبديل الوضع الداكن -->
+              <div class=\"setting-group\">
+                <label data-i18n=\"lightMode\">الوضع</label>
+                <div class=\"theme-row\">
+                  <span id=\"themeLabel\" data-i18n=\"lightMode\">الوضع الفاتح</span>
+                  <button id=\"themeToggle\" class=\"toggle-track\">
+                    <div class=\"toggle-thumb\"></div>
+                  </button>
+                </div>
+              </div>
+              <!-- اختيار اللون -->
+              <div class=\"setting-group\">
+                <label data-i18n=\"themeColor\">لون الواجهة</label>
+                <div id=\"colorThemes\" class=\"color-circles\">
+                  <button data-color=\"indigo\" class=\"color-circle bg-indigo active\" title=\"نيلي\"></button>
+                  <button data-color=\"blue\" class=\"color-circle bg-blue\" title=\"أزرق\"></button>
+                  <button data-color=\"emerald\" class=\"color-circle bg-emerald\" title=\"زمردي\"></button>
+                  <button data-color=\"rose\" class=\"color-circle bg-rose\" title=\"وردي\"></button>
+                  <button data-color=\"orange\" class=\"color-circle bg-orange\" title=\"برتقالي\"></button>
+                  <button data-color=\"purple\" class=\"color-circle bg-purple\" title=\"بنفسجي\"></button>
+                  <button data-color=\"cyan\" class=\"color-circle bg-cyan\" title=\"سماوي\"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- زر إضافة ملاحظة -->
+          <button id=\"addNoteBtn\" class=\"btn-primary\">
+            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\">
+              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 4v16m8-8H4\"/>
+            </svg>
+            <span data-i18n=\"newNote\">ملاحظة جديدة</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== المحتوى الرئيسي ===== -->
+    <main id=\"mainContent\" class=\"container main-content\">
+
+      <!-- بطاقات الإحصائيات السريعة (4 بطاقات) -->
+      <div id=\"statsCards\" class=\"stats-cards\"></div>
+
+      <!-- لوحة الإحصائيات الموسّعة (قابلة للطيّ) -->
+      <div class=\"stats-toggle-wrap\">
+        <button id=\"toggleStats\" class=\"link-btn\">
+          <svg id=\"statsArrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">
+            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\"/>
+          </svg>
+          <span data-i18n=\"showStats\">عرض الإحصائيات</span>
+        </button>
+        <div id=\"extendedStats\" class=\"extended-stats hidden\"></div>
+      </div>
+
+      <!-- شريط أزرار التصفية حسب الفئة -->
+      <div id=\"filterTabs\" class=\"filter-tabs\"></div>
+
+      <!-- مؤشّر البحث (يظهر عند وجود نص بحث) -->
+      <div id=\"searchIndicator\" class=\"search-indicator hidden\"></div>
+
+      <!-- قائمة الملاحظات (شبكة أو قائمة) -->
+      <div id=\"notesContainer\" class=\"notes-grid\"></div>
+
+      <!-- الحالة الفارغة (لا توجد نتائج) -->
+      <div id=\"emptyState\" class=\"empty-state hidden\"></div>
+
+      <!-- صفحة عرض تفاصيل ملاحظة محددة -->
+      <div id=\"noteDetailView\" class=\"note-detail-view hidden\"></div>
+
+    </main>
+
+    <!-- زر الإضافة العائم للجوّال -->
+    <button id=\"floatingAddBtn\" class=\"floating-add-btn\">
+      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\">
+        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 4v16m8-8H4\"/>
+      </svg>
+    </button>
+
+    <!-- التذييل -->
+    <footer class=\"footer\">
+      <div class=\"container\">
+        <p>© <span id=\"footerYear\"></span> <span data-i18n=\"appTitle\">الملاحظات الذكية</span> — <span data-i18n=\"footer\">جميع الحقوق محفوظة</span></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--   نافذة إضافة/تعديل ملاحظة (Modal)                            -->
+  <!-- ============================================================ -->
+  <div id=\"noteModal\" class=\"modal-backdrop hidden\">
+    <div class=\"modal-box modal-lg\">
+      <div class=\"modal-header\">
+        <h2 id=\"modalTitle\" data-i18n=\"newNote\">ملاحظة جديدة</h2>
+        <button id=\"closeModalBtn\" class=\"icon-btn\">✕</button>
+      </div>
+      <div class=\"modal-body\">
+        <!-- حقل العنوان -->
+        <div class=\"form-group\">
+          <label data-i18n=\"title\">العنوان</label>
+          <input id=\"noteTitleInput\" type=\"text\" data-i18n-placeholder=\"titlePlaceholder\" />
+        </div>
+        <!-- حقل المحتوى -->
+        <div class=\"form-group\">
+          <label data-i18n=\"content\">المحتوى</label>
+          <textarea id=\"noteContentInput\" rows=\"6\" data-i18n-placeholder=\"contentPlaceholder\"></textarea>
+        </div>
+        <!-- اختيار الفئة -->
+        <div class=\"form-group\">
+          <label data-i18n=\"category\">الفئة</label>
+          <div id=\"categoryButtons\" class=\"category-buttons\"></div>
+        </div>
+        <!-- اختيار اللون -->
+        <div class=\"form-group\">
+          <label data-i18n=\"noteColor\">لون الملاحظة</label>
+          <div id=\"noteColorButtons\" class=\"color-circles\"></div>
+        </div>
+        <!-- قفل بكلمة مرور -->
+        <div class=\"form-group\">
+          <label class=\"checkbox-row\">
+            <input id=\"lockCheckbox\" type=\"checkbox\" />
+            <span data-i18n=\"lockNote\">قفل بكلمة مرور</span>
+          </label>
+          <input id=\"lockPassword\" type=\"password\" class=\"hidden\" data-i18n-placeholder=\"enterPassword\" />
+        </div>
+      </div>
+      <div class=\"modal-footer\">
+        <button id=\"saveNoteBtn\" class=\"btn-primary\" data-i18n=\"save\">حفظ</button>
+        <button id=\"cancelNoteBtn\" class=\"btn-secondary\" data-i18n=\"cancel\">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--   نافذة تأكيد الحذف                                           -->
+  <!-- ============================================================ -->
+  <div id=\"deleteConfirmModal\" class=\"modal-backdrop hidden\">
+    <div class=\"modal-box modal-sm text-center\">
+      <div class=\"modal-icon-circle bg-red-soft\">
+        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">
+          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16\"/>
+        </svg>
+      </div>
+      <h3><span data-i18n=\"delete\">حذف</span>؟</h3>
+      <p data-i18n=\"deleteConfirm\">هل أنت متأكد من حذف هذه الملاحظة؟</p>
+      <div class=\"modal-actions\">
+        <button id=\"confirmDeleteBtn\" class=\"btn-danger\" data-i18n=\"yesDelete\">نعم، احذف</button>
+        <button id=\"cancelDeleteBtn\" class=\"btn-secondary\" data-i18n=\"cancel\">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--   نافذة إدخال كلمة المرور للملاحظات المقفلة                  -->
+  <!-- ============================================================ -->
+  <div id=\"passwordModal\" class=\"modal-backdrop hidden\">
+    <div class=\"modal-box modal-sm\">
+      <div class=\"modal-icon-circle bg-amber-soft\">
+        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">
+          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z\"/>
+        </svg>
+      </div>
+      <h3 class=\"text-center\" data-i18n=\"notePassword\">ملاحظة محميّة</h3>
+      <p class=\"text-center\" data-i18n=\"enterPassword\">أدخل كلمة المرور</p>
+      <p id=\"passwordError\" class=\"error-msg hidden\" data-i18n=\"wrongPassword\">كلمة المرور خاطئة</p>
+      <input id=\"passwordPromptInput\" type=\"password\" class=\"password-input\" data-i18n-placeholder=\"enterPassword\" />
+      <div class=\"modal-actions\">
+        <button id=\"unlockBtn\" class=\"btn-primary\" data-i18n=\"unlock\">فتح</button>
+        <button id=\"cancelPasswordBtn\" class=\"btn-secondary\" data-i18n=\"cancel\">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ربط ملف JavaScript -->
+  <script src=\"app.js\"></script>
+</body>
+</html>
+"
+Observation: Create successful: /app/smart-notes/index.html
